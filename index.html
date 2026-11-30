@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陈俊茹 · 个人简介</title>
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" />
+  <style>
+    /* ============ 变量与主题 ============ */
+    :root {
+      --bg: #f6f7fb;
+      --bg-soft: #ffffff;
+      --text: #1f2430;
+      --text-soft: #5b6272;
+      --line: #e6e9f2;
+      --primary: #5b6cff;
+      --primary-2: #8a5bff;
+      --shadow: 0 10px 30px rgba(91, 108, 255, 0.12);
+      --card: #ffffff;
+    }
+    [data-theme="dark"] {
+      --bg: #12141c;
+      --bg-soft: #1a1d29;
+      --text: #eceef5;
+      --text-soft: #a6adbf;
+      --line: #2a2e3d;
+      --primary: #7d8bff;
+      --primary-2: #a78bff;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --card: #1a1d29;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC",
+        "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ============ 顶部导航 ============ */
+    header.nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg-soft) 80%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1000px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-weight: 900; font-size: 18px; letter-spacing: 1px; }
+    .logo span { color: var(--primary); }
+    nav.menu { display: flex; gap: 22px; }
+    nav.menu a { font-size: 15px; color: var(--text-soft); position: relative; padding: 4px 0; }
+    nav.menu a.active, nav.menu a:hover { color: var(--text); }
+    nav.menu a.active::after {
+      content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      border-radius: 2px;
+    }
+    .theme-btn {
+      border: 1px solid var(--line); background: var(--card); color: var(--text);
+      border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 14px;
+      transition: transform 0.2s ease;
+    }
+    .theme-btn:hover { transform: translateY(-1px); }
+
+    /* ============ 通用容器 / 章节 ============ */
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 72px 0; }
+    .section-title { font-size: 28px; font-weight: 900; margin-bottom: 8px; }
+    .section-sub { color: var(--text-soft); margin-bottom: 36px; }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    /* ============ Hero ============ */
+    .hero {
+      min-height: calc(100vh - 64px); display: flex; align-items: center;
+      background:
+        radial-gradient(60% 60% at 80% 20%, rgba(138, 91, 255, 0.15), transparent 60%),
+        radial-gradient(50% 50% at 10% 80%, rgba(91, 108, 255, 0.15), transparent 60%);
+    }
+    .hero-inner { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
+    .hero .hello { color: var(--primary); font-weight: 700; letter-spacing: 2px; }
+    .hero h1 { font-size: 46px; font-weight: 900; margin: 12px 0; line-height: 1.2; }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.desc { color: var(--text-soft); font-size: 17px; max-width: 480px; }
+    .hero .meta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      border: 1px solid var(--line); background: var(--card);
+      border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--text-soft);
+    }
+    .hero-actions { margin-top: 30px; display: flex; gap: 14px; }
+    .btn {
+      display: inline-block; padding: 11px 22px; border-radius: 12px; font-size: 15px;
+      cursor: pointer; border: none; transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary { background: linear-gradient(90deg, var(--primary), var(--primary-2)); color: #fff; box-shadow: var(--shadow); }
+    .btn-ghost { background: var(--card); border: 1px solid var(--line); color: var(--text); }
+    .btn:hover { transform: translateY(-2px); }
+
+    .avatar-card {
+      aspect-ratio: 1; border-radius: 28px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+      background: linear-gradient(145deg, var(--primary), var(--primary-2));
+      color: #fff; box-shadow: var(--shadow);
+    }
+    .avatar-card .emoji { font-size: 84px; }
+    .avatar-card .name { font-size: 22px; font-weight: 700; }
+    .clock { font-size: 14px; opacity: 0.9; font-variant-numeric: tabular-nums; }
+
+    /* ============ 关于我 ============ */
+    .about-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .info-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .info-card h3 { font-size: 16px; margin-bottom: 8px; color: var(--primary); }
+    .info-card p { color: var(--text-soft); font-size: 15px; }
+
+    /* ============ 技能条 ============ */
+    .skill { margin-bottom: 24px; }
+    .skill-head { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 15px; }
+    .skill-bar { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .skill-fill {
+      height: 100%; width: 0; border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ============ 时间线 ============ */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before { content: ""; position: absolute; left: 8px; top: 4px; bottom: 4px; width: 2px; background: var(--line); }
+    .tl-item { position: relative; margin-bottom: 30px; }
+    .tl-item::before {
+      content: ""; position: absolute; left: -26px; top: 8px; width: 14px; height: 14px;
+      border-radius: 50%; background: var(--primary); border: 3px solid var(--bg);
+    }
+    .tl-item .time { color: var(--text-soft); font-size: 14px; }
+    .tl-item h3 { font-size: 17px; margin: 4px 0; }
+    .tl-item p { color: var(--text-soft); font-size: 15px; }
+
+    /* ============ 奖项 ============ */
+    .award-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .award {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .award:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .award .badge { font-size: 28px; }
+    .award h3 { margin: 10px 0 6px; font-size: 16px; }
+    .award p { color: var(--text-soft); font-size: 14px; }
+
+    /* ============ 项目作品：汉诺塔 ============ */
+    .project-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 32px;
+    }
+    .project-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .project-head h3 { font-size: 20px; }
+    .project-head .sub { color: var(--text-soft); font-size: 14px; }
+    .project-desc { color: var(--text-soft); font-size: 15px; margin-bottom: 24px; }
+    .project-desc ul { padding-left: 20px; margin-top: 8px; }
+
+    .game-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
+    .game-toolbar select, .game-toolbar button {
+      padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--text); font-size: 14px; cursor: pointer;
+    }
+    .game-toolbar button.primary { background: linear-gradient(90deg, var(--primary), var(--primary-2)); color: #fff; border: none; }
+    .game-status { margin-left: auto; color: var(--text-soft); font-size: 14px; }
+
+    /* ===== 控制台风格游戏窗口（复刻 two.exe 运行界面） ===== */
+    .console {
+      background: #0b0e14; border: 1px solid #222633; border-radius: 16px;
+      padding: 22px 24px; color: #e8e8e8;
+      font-family: Consolas, "Courier New", "Microsoft YaHei", monospace;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+    .console .c-line { white-space: pre; line-height: 1.7; font-size: 15px; }
+    .c-status { margin-bottom: 4px; }
+    .c-tip { margin-bottom: 16px; }
+    .c-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+    .c-tower { text-align: center; cursor: pointer; padding: 4px 0; border-radius: 8px; }
+    .c-tower.selected { background: rgba(255,255,255,0.08); }
+    .c-tower .layer { height: 24px; white-space: pre; }
+    .c-tower .base { color: #888; white-space: pre; }
+    .c-tower .tname { color: #ccc; margin-top: 4px; }
+    .disk-str { font-weight: bold; letter-spacing: 0; }
+    .c-menu { line-height: 1.9; }
+    .c-menu .c-title { text-align: center; }
+    .c-menu .c-option { cursor: pointer; }
+    .c-menu .c-option:hover { color: #7ee787; }
+    .c-prompt { margin-top: 10px; }
+    .c-footer-tip { margin-top: 18px; color: #ccc; }
+    .c-btns { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .c-btns button {
+      font-family: inherit; padding: 7px 14px; border-radius: 8px; cursor: pointer;
+      border: 1px solid #3a3f52; background: #1c2030; color: #e8e8e8; font-size: 13px;
+    }
+    .c-btns button.primary { background: #2d4a2d; border-color: #3f6b3f; color: #9fe89f; }
+    .c-btns select {
+      font-family: inherit; padding: 7px 10px; border-radius: 8px; cursor: pointer;
+      border: 1px solid #3a3f52; background: #1c2030; color: #e8e8e8; font-size: 13px;
+    }
+
+    /* 源码面板 */
+    details.source-panel { margin-top: 28px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    details.source-panel summary {
+      cursor: pointer; padding: 18px 24px; font-weight: 700; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    details.source-panel summary::after { content: "▾"; color: var(--text-soft); }
+    details.source-panel[open] summary::after { content: "▴"; }
+    .source-actions { padding: 0 24px 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .source-actions a.btn { font-size: 14px; padding: 9px 16px; }
+    pre.code-view {
+      margin: 0 24px 24px; padding: 20px; border-radius: 14px; background: #0f1220; color: #e6e9f2;
+      overflow: auto; max-height: 420px; font-size: 13px; line-height: 1.6;
+      font-family: "Consolas", "Courier New", monospace;
+    }
+
+    /* ============ 联系 / 页脚 ============ */
+    .contact-box {
+      background: linear-gradient(145deg, var(--primary), var(--primary-2));
+      color: #fff; border-radius: 24px; padding: 40px; text-align: center;
+    }
+    .contact-box h2 { font-size: 26px; margin-bottom: 10px; }
+    .contact-box p { opacity: 0.9; }
+    .contact-list { margin-top: 22px; display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+    .contact-list .tag { background: rgba(255, 255, 255, 0.15); border-color: transparent; color: #fff; }
+    footer { text-align: center; padding: 28px 0; color: var(--text-soft); font-size: 13px; }
+
+    #toTop {
+      position: fixed; right: 24px; bottom: 24px; width: 46px; height: 46px; border-radius: 50%;
+      border: none; cursor: pointer; font-size: 20px; color: #fff;
+      background: linear-gradient(145deg, var(--primary), var(--primary-2));
+      box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    #toTop.show { opacity: 1; pointer-events: auto; }
+
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 34px; }
+      .about-grid, .award-grid { grid-template-columns: 1fr; }
+      nav.menu { display: none; }
+      section { padding: 52px 0; }
+      .c-board { gap: 4px; }
+      .console { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 顶部导航 ===== -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="logo">陈<span>俊茹</span></div>
+      <nav class="menu" id="menu">
+        <a href="#home" class="active">首页</a>
+        <a href="#about">关于我</a>
+        <a href="#skills">技能</a>
+        <a href="#projects">作品</a>
+        <a href="#experience">经历</a>
+        <a href="#awards">荣誉</a>
+        <a href="#contact">联系</a>
+      </nav>
+      <button class="theme-btn" id="themeBtn">🌙 深色</button>
+    </div>
+  </header>
+
+  <!-- ===== 首屏 Hero ===== -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="reveal show">
+        <div class="hello">HELLO, WELCOME TO MY PAGE</div>
+        <h1>你好，我是 <span class="grad">陈俊茹</span></h1>
+        <p class="desc">
+          湛江科技学院 · 计算机科学与技术专业大二学生。热爱编程与算法，
+          喜欢把想法变成可以运行的网页与程序，持续学习中。
+        </p>
+        <div class="meta">
+          <span class="tag">💻 计算机科学与技术</span>
+          <span class="tag">📚 大二在读</span>
+          <span class="tag">🏆 奖学金二等奖</span>
+          <span class="tag">🧩 数模省三</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">联系我</a>
+          <a class="btn btn-ghost" href="#projects">查看作品</a>
+        </div>
+      </div>
+      <div class="avatar-card reveal show">
+        <div class="emoji">👩‍💻</div>
+        <div class="name">陈俊茹</div>
+        <div class="clock" id="clock">--:--:--</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 关于我 ===== -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title reveal">关于我</h2>
+      <p class="section-sub reveal">基本信息与个人简介</p>
+      <div class="about-grid">
+        <div class="info-card reveal">
+          <h3>🎓 教育背景</h3>
+          <p>湛江科技学院 · 计算机科学与技术专业，本科在读，目前大二。</p>
+        </div>
+        <div class="info-card reveal">
+          <h3>📈 学业表现</h3>
+          <p>大一综测班级第二、专业第十二，获奖学金二等奖，具备扎实的专业基础与自主学习能力。</p>
+        </div>
+        <div class="info-card reveal">
+          <h3>🧩 兴趣方向</h3>
+          <p>算法与数据结构、数据库、前端开发、数学建模，乐于参加各类学科竞赛与课程设计。</p>
+        </div>
+        <div class="info-card reveal">
+          <h3>🌱 个人性格</h3>
+          <p>踏实认真、责任心强，遇到问题喜欢先拆解再动手，坚持长期积累。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 技能 ===== -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title reveal">专业技能</h2>
+      <p class="section-sub reveal">进入页面时进度条会自动填充</p>
+
+      <div class="skill reveal">
+        <div class="skill-head"><span>C 语言 / 数据结构</span><span>80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="80"></div></div>
+      </div>
+      <div class="skill reveal">
+        <div class="skill-head"><span>MySQL 数据库 / SQL</span><span>75%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="75"></div></div>
+      </div>
+      <div class="skill reveal">
+        <div class="skill-head"><span>HTML / CSS / JavaScript</span><span>70%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="70"></div></div>
+      </div>
+      <div class="skill reveal">
+        <div class="skill-head"><span>Linux Shell / 命令行</span><span>65%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="65"></div></div>
+      </div>
+      <div class="skill reveal">
+        <div class="skill-head"><span>数学建模 / 算法竞赛</span><span>72%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="72"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 项目作品 ===== -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title reveal">项目作品</h2>
+      <p class="section-sub reveal">数据结构结课设计 · 汉诺塔游戏程序（C 语言）</p>
+
+      <div class="project-card reveal">
+        <div class="project-head">
+          <div>
+            <h3>🗼 汉诺塔游戏</h3>
+            <div class="sub">数据结构课程设计 · C 语言控制台程序 · 递归算法实现</div>
+          </div>
+        </div>
+        <p class="project-desc">
+          本项目为数据结构结课设计，使用 C 语言在 Windows 控制台实现汉诺塔游戏，核心基于递归算法完成圆盘搬运。
+          原始程序包含以下功能：
+          <ul>
+            <li><b>自动演示模式</b>：递归求解最优移动序列，逐步动画演示圆盘从 A 塔移到 C 塔；</li>
+            <li><b>手动游玩模式</b>：输入源塔与目标塔移动圆盘，校验“大盘不能压小盘”规则；</li>
+            <li><b>最优解提示</b>：根据当前局面递归推导下一步建议移动；</li>
+            <li><b>个性化设置</b>：调节移动速度、切换控制台字体颜色。</li>
+          </ul>
+          下方为网页复刻的可在线体验版本，可直接点击塔柱游玩，也可观看自动演示；完整 C 源码见页面底部“查看源码”。
+        </p>
+
+        <!-- 控制台风格游戏窗口（复刻 two.exe 运行界面） -->
+        <div class="console">
+          <div id="cScreen"></div>
+          <div class="c-btns">
+            <label>圆盘数量：
+              <select id="diskCount">
+                <option value="3">3</option>
+                <option value="4" selected>4</option>
+                <option value="5">5</option>
+              </select>
+            </label>
+            <label>速度：
+              <select id="speedSel">
+                <option value="900">慢速</option>
+                <option value="500" selected>中速</option>
+                <option value="250">快速</option>
+                <option value="100">极速</option>
+              </select>
+            </label>
+            <button class="primary" id="btnStart">开始演示</button>
+            <button id="btnStop">暂停</button>
+            <button id="btnMenu">返回主菜单</button>
+          </div>
+        </div>
+
+        <!-- 源码面板 -->
+        <details class="source-panel">
+          <summary>📄 查看原始 C 语言源码（two.c）</summary>
+          <div class="source-actions">
+            <a class="btn btn-ghost" href="assets/two.c" download="two.c">⬇ 下载源码 two.c</a>
+            <a class="btn btn-ghost" href="assets/two.c" target="_blank">在新窗口打开</a>
+          </div>
+          <pre class="code-view"><code id="cCode"></code></pre>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 经历时间线 ===== -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title reveal">学习与经历</h2>
+      <p class="section-sub reveal">按时间顺序记录成长轨迹</p>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="time">2025 — 至今</div>
+          <h3>大二 · 专业核心课程学习</h3>
+          <p>深入学习数据结构、计算机网络、数据库原理、操作系统等核心课程，完成汉诺塔游戏等课程设计实践项目。</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="time">2024 — 2025</div>
+          <h3>大一 · 打好专业基础</h3>
+          <p>学习 C 语言、高等数学、线性代数等基础课程，综测班级第二、专业第十二，获奖学金二等奖，养成良好学习习惯。</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="time">竞赛经历</div>
+          <h3>数学建模竞赛 · 省级三等奖</h3>
+          <p>参与团队建模，完成问题分析、模型建立、代码求解与论文撰写，锻炼了协作与抗压能力。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 荣誉 ===== -->
+  <section id="awards">
+    <div class="container">
+      <h2 class="section-title reveal">荣誉与证书</h2>
+      <p class="section-sub reveal">悬停卡片可查看轻微上浮效果</p>
+      <div class="award-grid">
+        <div class="award reveal">
+          <div class="badge">🥈</div>
+          <h3>奖学金二等奖</h3>
+          <p>学业成绩与综合测评表现优秀，获评校级奖学金二等奖。</p>
+        </div>
+        <div class="award reveal">
+          <div class="badge">🏅</div>
+          <h3>数学建模省级三等奖</h3>
+          <p>在校级 / 省级数学建模竞赛中获奖，完成完整建模与论文输出。</p>
+        </div>
+        <div class="award reveal">
+          <div class="badge">📖</div>
+          <h3>大一综测班级第二</h3>
+          <p>学业成绩与综合测评表现优秀，位列班级前列、专业第十二。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 联系 ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <h2>很高兴认识你 👋</h2>
+        <p>如果你对我的作品或经历感兴趣，欢迎通过以下方式联系我。</p>
+        <div class="contact-list">
+          <span class="tag">📧 邮箱：example@mail.com</span>
+          <span class="tag">🏫 湛江科技学院</span>
+          <span class="tag">💻 计算机科学与技术</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 陈俊茹 · 个人简介网页 · 课程作业</footer>
+
+  <button id="toTop" title="回到顶部">↑</button>
+
+  <!-- 原始 C 源码（UTF-8 展示用） -->
+  <script type="text/plain" id="c-source">
+#include <stdio.h>
+#include <stdlib.h>
+#include <windows.h>
+#include <conio.h>
+#include <ctype.h>
+#include <string.h>
+
+#define MAX_DISKS 64
+
+int towers[3][MAX_DISKS];
+int top[3];
+int disk_total;
+int font_color = 15;
+int move_count = 0;
+int move_delay = 400;
+int game_running = 0;
+
+/* 三个塔的中心X坐标，所有元素严格对齐 */
+const int tower_center[3] = {15, 40, 65};
+
+/* ==================== 控制台基础工具 ==================== */
+
+/* 清空输入缓冲区，解决残留字符导致的循环重复问题 */
+void clear_input_buffer() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
+void set_color(int color) {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
+}
+
+void goto_xy(int x, int y) {
+    COORD pos;
+    pos.X = x;
+    pos.Y = y;
+    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+}
+
+void hide_cursor() {
+    CONSOLE_CURSOR_INFO info;
+    info.dwSize = 1;
+    info.bVisible = FALSE;
+    SetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &info);
+}
+
+void show_cursor() {
+    CONSOLE_CURSOR_INFO info;
+    info.dwSize = 1;
+    info.bVisible = TRUE;
+    SetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &info);
+}
+
+/* ==================== 塔的初始化与绘制 ==================== */
+
+void init_towers(int n) {
+    int i;
+    for (i = 0; i < 3; i++) {
+        top[i] = -1;
+    }
+    for (i = n; i >= 1; i--) {
+        towers[0][++top[0]] = i;
+    }
+    disk_total = n;
+    move_count = 0;
+}
+
+/* 绘制单一层：圆盘（无数字）或塔柱 */
+void draw_level(int tower_idx, int level) {
+    int y = 6 + level;
+    int center = tower_center[tower_idx];
+
+    if (level <= top[tower_idx]) {
+        int size = towers[tower_idx][top[tower_idx] - level];
+        int width = 2 * size + 3;
+        int left = center - width / 2;
+        int i;
+        set_color(9 + size % 6);
+        for (i = 0; i < width; i++) {
+            goto_xy(left + i, y);
+            printf("=");
+        }
+    } else {
+        goto_xy(center, y);
+        set_color(8);
+        printf("|");
+    }
+}
+
+/* 绘制底座 + 塔名（一塔对应一字母，无重复） */
+void draw_base() {
+    int i, j;
+    int base_y = 6 + disk_total;
+    set_color(7);
+
+    for (i = 0; i < 3; i++) {
+        int center = tower_center[i];
+        int left = center - 10;
+        for (j = 0; j < 21; j++) {
+            goto_xy(left + j, base_y);
+            printf("-");
+        }
+        goto_xy(center - 1, base_y + 1);
+        printf("%c", 'A' + i);
+    }
+}
+
+void redraw_towers() {
+    int level, tower;
+    for (level = 0; level < disk_total; level++) {
+        for (tower = 0; tower < 3; tower++) {
+            draw_level(tower, level);
+        }
+    }
+    set_color(font_color);
+}
+
+void clear_game_area() {
+    int i, j;
+    for (i = 5; i <= disk_total + 15; i++) {
+        for (j = 0; j < 80; j++) {
+            goto_xy(j, i);
+            printf(" ");
+        }
+    }
+}
+
+void show_status(const char *mode, const char *tip) {
+    goto_xy(10, 4);
+    set_color(font_color);
+    printf("模式: %s    圆盘总数: %d    移动步数: %d", mode, disk_total, move_count);
+    goto_xy(10, 5);
+    printf("提示: %s", tip);
+}
+
+/* ==================== 规则与移动 ==================== */
+
+int char_to_tower(char c) {
+    c = toupper(c);
+    if (c == 'A') return 0;
+    if (c == 'B') return 1;
+    if (c == 'C') return 2;
+    return -1;
+}
+
+int is_move_valid(int from, int to) {
+    if (from == to) return 0;
+    if (top[from] == -1) return 0;
+    if (top[to] != -1) {
+        if (towers[from][top[from]] > towers[to][top[to]]) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+void do_move(int from, int to) {
+    int disk = towers[from][top[from]];
+    top[from]--;
+    top[to]++;
+    towers[to][top[to]] = disk;
+    move_count++;
+}
+
+int check_win() {
+    return top[2] == disk_total - 1;
+}
+
+/* ==================== 【优化】下一步提示（最优解推导） ==================== */
+
+/* 查找指定编号的圆盘所在的塔 */
+int find_disk(int disk) {
+    int i, j;
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j <= top[i]; j++) {
+            if (towers[i][j] == disk) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+
+/*
+ * 递归推导：把k个圆盘从src移到dst（借助aux）的下一步最优移动
+ * 返回0：找到有效移动，*from / *to 为塔下标
+ * 返回-1：该阶段已完成
+ */
+int calc_next_move(int k, int src, int aux, int dst, int *from, int *to) {
+    if (k <= 0) return -1;
+
+    int pos = find_disk(k);
+
+    /* 第k大的圆盘已到达目标，处理剩下k-1个从aux到dst */
+    if (pos == dst) {
+        return calc_next_move(k - 1, aux, src, dst, from, to);
+    }
+    /* 第k大的圆盘还在起点，先处理k-1个从src到aux */
+    else if (pos == src) {
+        int res = calc_next_move(k - 1, src, dst, aux, from, to);
+        if (res == 0) {
+            return 0; /* k-1个未移完，返回其下一步 */
+        } else {
+            /* k-1个全部移完，下一步移动第k个圆盘 */
+            *from = src;
+            *to = dst;
+            return 0;
+        }
+    }
+
+    return -1;
+}
+
+/*
+ * 计算当前局面的下一步最优移动
+ * 成功：*hfrom / *hto 返回塔下标；失败：*hfrom = -1
+ */
+void get_hint(int *hfrom, int *hto) {
+    *hfrom = -1;
+    *hto = -1;
+
+    if (check_win()) return;
+
+    /* 推导全部圆盘从A塔移到C塔的下一步 */
+    calc_next_move(disk_total, 0, 1, 2, hfrom, hto);
+}
+
+/* ==================== 手动游玩模式 ==================== */
+
+void manual_game() {
+    int n;
+    int from, to;
+    int hf, ht;
+    char tip[120] = "输入源塔 目标塔(如 A C)；输入 H 查看提示；输入 Q 返回菜单";
+
+    system("cls");
+    set_color(font_color);
+    printf("\n\n\t\t请输入圆盘数量(3-%d): ", MAX_DISKS);
+
+    while (1) {
+        int ret = scanf("%d", &n);
+        if (ret == 1 && n >= 3 && n <= MAX_DISKS) {
+            clear_input_buffer();
+            break;
+        }
+        clear_input_buffer();
+        printf("\t\t输入无效，请输入3-%d之间的整数: ", MAX_DISKS);
+    }
+
+    init_towers(n);
+    show_cursor();
+
+    while (1) {
+        clear_game_area();
+        draw_base();
+        redraw_towers();
+        show_status("手动游玩", tip);
+
+        if (check_win()) {
+            goto_xy(20, disk_total + 12);
+            set_color(10);
+            printf("恭喜通关！你用了 %d 步完成汉诺塔。", move_count);
+            set_color(font_color);
+            goto_xy(20, disk_total + 13);
+            printf("按任意键返回主菜单...");
+            getch();
+            return;
+        }
+
+        goto_xy(10, disk_total + 12);
+        printf("请操作: ");
+
+        char input_line[128];
+        /* 逐行读取输入，彻底避免缓冲区残留问题 */
+        if (fgets(input_line, sizeof(input_line), stdin) == NULL) {
+            continue;
+        }
+
+        int idx = 0;
+        char c1 = 0, c2 = 0;
+
+        /* 跳过空白，提取第一个有效字符 */
+        while (input_line[idx] && isspace((unsigned char)input_line[idx])) {
+            idx++;
+        }
+        if (input_line[idx]) {
+            c1 = input_line[idx];
+            idx++;
+
+            /* 跳过空白，提取第二个有效字符 */
+            while (input_line[idx] && isspace((unsigned char)input_line[idx])) {
+                idx++;
+            }
+            if (input_line[idx]) {
+                c2 = input_line[idx];
+            }
+        }
+
+        /* 处理单字符指令 */
+        if (toupper((unsigned char)c1) == 'Q') {
+            return;
+        }
+        if (toupper((unsigned char)c1) == 'H') {
+            get_hint(&hf, &ht);
+            if (hf == -1) {
+                strcpy(tip, "当前已通关或无有效提示，请自行尝试");
+            } else {
+                sprintf(tip, "提示：把 %c 塔最上方圆盘移到 %c 塔，然后继续操作",
+                        'A' + hf, 'A' + ht);
+            }
+            continue;
+        }
+
+        /* 处理双字符移动指令 */
+        if (c1 == 0 || c2 == 0) {
+            strcpy(tip, "格式错误！移动请输入 源塔 目标塔(如 A C)；H 查看提示，Q 返回");
+            continue;
+        }
+
+        from = char_to_tower(c1);
+        to = char_to_tower(c2);
+
+        if (from == -1 || to == -1) {
+            strcpy(tip, "输入无效，请输入 A/B/C 中的字母；H 查看提示，Q 返回");
+            continue;
+        }
+
+        if (!is_move_valid(from, to)) {
+            strcpy(tip, "非法移动！不能将大盘压在小盘上，或源塔为空");
+            continue;
+        }
+
+        do_move(from, to);
+        strcpy(tip, "移动成功，继续操作；输入 H 查看提示，Q 返回菜单");
+    }
+}
+
+/* ==================== 速度设置 ==================== */
+
+void set_speed_menu() {
+    int choice;
+    system("cls");
+    set_color(font_color);
+    printf("\n\n");
+    printf("\t\t===========================\n");
+    printf("\t\t    移动速度设置\n");
+    printf("\t\t===========================\n");
+    printf("\t\t  1. 慢速 (900ms)\n");
+    printf("\t\t  2. 中速 (500ms, 默认)\n");
+    printf("\t\t  3. 快速 (250ms)\n");
+    printf("\t\t  4. 极速 (100ms)\n");
+    printf("\t\t===========================\n");
+    printf("\t\t请选择速度(1-4): ");
+
+    int ret = scanf("%d", &choice);
+    clear_input_buffer();
+
+    if (ret != 1) {
+        printf("\n\t\t无效输入，保持当前速度。\n");
+        system("pause");
+        return;
+    }
+
+    switch (choice) {
+        case 1: move_delay = 900; break;
+        case 2: move_delay = 500; break;
+        case 3: move_delay = 250; break;
+        case 4: move_delay = 100;  break;
+        default:
+            printf("\n\t\t无效选择，保持当前速度。\n");
+            system("pause");
+    }
+}
+
+/* ==================== 暂停菜单（自动演示用） ==================== */
+
+void pause_menu() {
+    int choice;
+    int menu_y = disk_total + 12;
+    int i, j;
+
+    show_cursor();
+    set_color(font_color);
+
+    goto_xy(25, menu_y);
+    printf("===== 游戏暂停 ======");
+    goto_xy(25, menu_y + 1);
+    printf("1. 继续游戏");
+    goto_xy(25, menu_y + 2);
+    printf("2. 调整移动速度");
+    goto_xy(25, menu_y + 3);
+    printf("3. 返回主菜单");
+    goto_xy(25, menu_y + 4);
+    printf("请选择: ");
+
+    int ret = scanf("%d", &choice);
+    clear_input_buffer();
+
+    for (i = menu_y; i <= menu_y + 5; i++) {
+        for (j = 0; j < 80; j++) {
+            goto_xy(j, i);
+            printf(" ");
+        }
+    }
+
+    if (ret != 1) {
+        hide_cursor();
+        return;
+    }
+
+    switch (choice) {
+        case 1:
+            break;
+        case 2:
+            set_speed_menu();
+            clear_game_area();
+            draw_base();
+            redraw_towers();
+            show_status("自动演示", "暂停后继续");
+            break;
+        case 3:
+            game_running = 0;
+            break;
+        default:
+            break;
+    }
+
+    hide_cursor();
+}
+
+void delay_with_pause(int ms) {
+    int total = 0;
+    while (total < ms && game_running) {
+        if (_kbhit()) {
+            _getch();
+            pause_menu();
+            if (!game_running) return;
+        }
+        Sleep(10);
+        total += 10;
+    }
+}
+
+/* 自动演示的移动动画 */
+void move_animation(int from, int to) {
+    int disk = towers[from][top[from]];
+    const char *from_name = from == 0 ? "A" : from == 1 ? "B" : "C";
+    const char *to_name   = to   == 0 ? "A" : to   == 1 ? "B" : "C";
+    char tip[50];
+
+    top[from]--;
+    clear_game_area();
+    draw_base();
+    redraw_towers();
+    delay_with_pause(move_delay / 2);
+    if (!game_running) return;
+
+    top[to]++;
+    towers[to][top[to]] = disk;
+    move_count++;
+
+    clear_game_area();
+    draw_base();
+    redraw_towers();
+
+    sprintf(tip, "%s --> %s", from_name, to_name);
+    show_status("自动演示", tip);
+
+    delay_with_pause(move_delay);
+}
+
+/* 汉诺塔递归 */
+void hanoi(int n, int from, int aux, int to) {
+    if (!game_running) return;
+    if (n == 1) {
+        move_animation(from, to);
+        return;
+    }
+    hanoi(n - 1, from, to, aux);
+    if (!game_running) return;
+    move_animation(from, to);
+    if (!game_running) return;
+    hanoi(n - 1, aux, from, to);
+}
+
+/* ==================== 自动演示模式 ==================== */
+
+void start_auto_demo() {
+    int n;
+    int i, j;
+
+    system("cls");
+    set_color(font_color);
+    printf("\n\n\t\t请输入圆盘数量(3-%d): ", MAX_DISKS);
+
+    while (1) {
+        int ret = scanf("%d", &n);
+        if (ret == 1 && n >= 3 && n <= MAX_DISKS) {
+            clear_input_buffer();
+            break;
+        }
+        clear_input_buffer();
+        printf("\t\t输入无效，请输入3-%d之间的整数: ", MAX_DISKS);
+    }
+
+    init_towers(n);
+    hide_cursor();
+    game_running = 1;
+
+    clear_game_area();
+    draw_base();
+    redraw_towers();
+    show_status("自动演示", "准备开始");
+
+    goto_xy(15, disk_total + 12);
+    printf("按任意键开始移动演示（游戏中按任意键可暂停）...");
+    _getch();
+
+    for (i = disk_total + 12; i <= disk_total + 13; i++) {
+        for (j = 0; j < 80; j++) {
+            goto_xy(j, i);
+            printf(" ");
+        }
+    }
+
+    hanoi(n, 0, 1, 2);
+
+    if (!game_running) {
+        show_cursor();
+        return;
+    }
+
+    goto_xy(22, disk_total + 12);
+    set_color(10);
+    printf("完成！所有圆盘已移到C塔。");
+    set_color(font_color);
+
+    goto_xy(22, disk_total + 13);
+    printf("按任意键返回菜单...");
+    _getch();
+    show_cursor();
+}
+
+/* ==================== 主菜单 ==================== */
+
+void show_main_menu() {
+    system("cls");
+    set_color(font_color);
+    printf("\n\n");
+    printf("\t\t===========================\n");
+    printf("\t\t      汉诺塔游戏\n");
+    printf("\t\t===========================\n");
+    printf("\t\t  1. 自动演示模式\n");
+    printf("\t\t  2. 手动游玩模式\n");
+    printf("\t\t  3. 设置字体颜色\n");
+    printf("\t\t  4. 调节移动速度\n");
+    printf("\t\t  5. 退出游戏\n");
+    printf("\t\t===========================\n");
+    printf("\t\t请选择: ");
+}
+
+void set_font_color_menu() {
+    int choice;
+    system("cls");
+    set_color(font_color);
+    printf("\n\n");
+    printf("\t\t===========================\n");
+    printf("\t\t      字体颜色设置\n");
+    printf("\t\t===========================\n");
+    printf("\t\t  1. 红色    2. 绿色\n");
+    printf("\t\t  3. 黄色    4. 蓝色\n");
+    printf("\t\t  5. 紫色    6. 青色\n");
+    printf("\t\t  7. 白色\n");
+    printf("\t\t===========================\n");
+    printf("\t\t请选择: ");
+
+    int ret = scanf("%d", &choice);
+    clear_input_buffer();
+
+    if (ret != 1) {
+        printf("\n\t\t无效输入，保持白色。\n");
+        system("pause");
+        return;
+    }
+
+    switch (choice) {
+        case 1: font_color = 12; break;
+        case 2: font_color = 10; break;
+        case 3: font_color = 14; break;
+        case 4: font_color = 9;  break;
+        case 5: font_color = 13; break;
+        case 6: font_color = 11; break;
+        case 7: font_color = 15; break;
+        default:
+            printf("\n\t\t无效选择，保持白色。\n");
+            system("pause");
+    }
+}
+
+int main() {
+    int choice;
+    while (1) {
+        show_main_menu();
+        int ret = scanf("%d", &choice);
+        if (ret != 1) {
+            clear_input_buffer();
+            printf("\n\t\t无效选项，请输入数字。\n");
+            Sleep(800);
+            continue;
+        }
+        clear_input_buffer();
+
+        switch (choice) {
+            case 1: start_auto_demo(); break;
+            case 2: manual_game(); break;
+            case 3: set_font_color_menu(); break;
+            case 4: set_speed_menu(); break;
+            case 5:
+                system("cls");
+                set_color(font_color);
+                printf("\n\n\t\t游戏结束，再见！\n");
+                exit(0);
+            default:
+                printf("\n\t\t无效选项，请重新输入。\n");
+                Sleep(800);
+        }
+    }
+    return 0;
+}
+  </script>
+
+  <script>
+    /* ============ 1. 主题切换 ============ */
+    const themeBtn = document.getElementById('themeBtn');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      root.setAttribute('data-theme', savedTheme);
+      themeBtn.textContent = savedTheme === 'dark' ? '☀️ 浅色' : '🌙 深色';
+    }
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      themeBtn.textContent = next === 'dark' ? '☀️ 浅色' : '🌙 深色';
+    });
+
+    /* ============ 2. 实时时钟 ============ */
+    const clock = document.getElementById('clock');
+    function tick() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      clock.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+    tick(); setInterval(tick, 1000);
+
+    /* ============ 3. 滚动入场动画 ============ */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /* ============ 4. 技能条动画 ============ */
+    const skillIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.style.width = e.target.dataset.percent + '%'; skillIO.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.skill-fill').forEach(f => skillIO.observe(f));
+
+    /* ============ 5. 导航高亮 ============ */
+    const navLinks = document.querySelectorAll('#menu a');
+    const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href')));
+    const navIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => s && navIO.observe(s));
+
+    /* ============ 6. 回到顶部 ============ */
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > 400));
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ============ 7. 汉诺塔在线游戏（复刻 two.exe 控制台界面） ============ */
+    const cScreen = document.getElementById('cScreen');
+    const diskSelect = document.getElementById('diskCount');
+    const speedSel = document.getElementById('speedSel');
+    const btnStart = document.getElementById('btnStart');
+    const btnStop = document.getElementById('btnStop');
+    const btnMenu = document.getElementById('btnMenu');
+
+    /* Windows 控制台颜色码 → 网页颜色 */
+    const CON_COLOR = {
+      8: '#8a8a8a', 9: '#4aa3ff', 10: '#3ddc64', 11: '#22d3ee',
+      12: '#ff5c5c', 13: '#c084fc', 14: '#facc15', 15: '#eeeeee'
+    };
+    const FONT_COLORS = [12, 10, 14, 9, 13, 11, 15];
+    const TOWER_NAMES = ['A', 'B', 'C'];
+
+    let state = [[], [], []];
+    let selected = -1;
+    let moves = 0;
+    let screen = 'menu';        // menu | setup | play
+    let mode = 'auto';          // auto | manual
+    let timer = null;
+    let autoRunning = false;
+    let started = false;
+    let moveList = [];
+    let moveIdx = 0;
+    let fontColor = 15;
+    let colorIdx = FONT_COLORS.length - 1;
+
+    const totalDisks = () => parseInt(diskSelect.value, 10);
+    const diskColor = (size) => CON_COLOR[9 + (size % 6)];
+
+    function initState() {
+      state = [[], [], []];
+      for (let s = totalDisks(); s >= 1; s--) state[0].push(s);
+      moves = 0; selected = -1;
+    }
+
+    function canMove(from, to) {
+      if (from === to) return false;
+      if (state[from].length === 0) return false;
+      if (state[to].length && state[from][state[from].length - 1] > state[to][state[to].length - 1]) return false;
+      return true;
+    }
+
+    function doMove(from, to) {
+      state[to].push(state[from].pop());
+      moves++;
+    }
+
+    const isWin = () => state[2].length === totalDisks();
+
+    /* 单层字符画：圆盘用等号拼出，空柱显示竖线 */
+    function layerHTML(tower, r) {
+      const arr = state[tower];
+      if (r < arr.length) {
+        const size = arr[arr.length - 1 - r];
+        const eq = '='.repeat(2 * size + 3);
+        return `<span class="disk-str" style="color:${diskColor(size)}">${eq}</span>`;
+      }
+      return `<span style="color:${CON_COLOR[8]}">|</span>`;
+    }
+
+    function boardHTML() {
+      const n = totalDisks();
+      let cols = '';
+      for (let t = 0; t < 3; t++) {
+        let layers = '';
+        for (let r = 0; r < n; r++) layers += `<div class="layer">${layerHTML(t, r)}</div>`;
+        cols += `<div class="c-tower${selected === t ? ' selected' : ''}" data-tower="${t}">` +
+          `${layers}<div class="base">${'-'.repeat(21)}</div><div class="tname">${TOWER_NAMES[t]}</div></div>`;
+      }
+      return `<div class="c-board">${cols}</div>`;
+    }
+
+    function statusText() {
+      const modeName = mode === 'auto' ? '自动演示' : '手动游玩';
+      return `模式: ${modeName}    圆盘总数: ${totalDisks()}    移动步数: ${moves}`;
+    }
+
+    function tipText() {
+      if (screen !== 'play') return '';
+      if (isWin()) return mode === 'auto'
+        ? '提示: 完成！所有圆盘已移到C塔。'
+        : `提示: 恭喜通关！你用了 ${moves} 步完成汉诺塔。`;
+      if (mode === 'auto' && !started) return '提示: 点击下方“开始演示”按钮开始移动演示（演示中可暂停）...';
+      if (mode === 'manual') return '提示: 先点击源塔，再点击目标塔移动圆盘；大盘不能压在小盘上。';
+      return '提示: 演示进行中...';
+    }
+
+    function renderScreen() {
+      if (screen === 'menu') {
+        cScreen.innerHTML = `
+          <div class="c-menu">
+            <div class="c-line c-title">===========================</div>
+            <div class="c-line c-title">      汉诺塔游戏</div>
+            <div class="c-line c-title">===========================</div>
+            <div class="c-line c-option" data-act="auto">  1. 自动演示模式</div>
+            <div class="c-line c-option" data-act="manual">  2. 手动游玩模式</div>
+            <div class="c-line c-option" data-act="color">  3. 设置字体颜色</div>
+            <div class="c-line c-option" data-act="speed">  4. 调节移动速度</div>
+            <div class="c-line c-option" data-act="exit">  5. 退出游戏</div>
+            <div class="c-line c-title">===========================</div>
+            <div class="c-line c-prompt">请选择: _</div>
+          </div>`;
+        btnStart.style.display = 'none';
+        btnStop.style.display = 'none';
+        return;
+      }
+
+      if (screen === 'setup') {
+        cScreen.innerHTML = `
+          <div class="c-line">请输入圆盘数量(3-64): ${totalDisks()}</div>
+          <div class="c-line c-tip">${mode === 'auto' ? '已选择：自动演示模式，点击下方“开始演示”进入。' : '已选择：手动游玩模式，点击下方“开始游玩”进入。'}</div>`;
+        btnStart.style.display = '';
+        btnStart.textContent = mode === 'auto' ? '▶ 开始演示' : '▶ 开始游玩';
+        btnStop.style.display = 'none';
+        return;
+      }
+
+      cScreen.innerHTML = `
+        <div class="c-line c-status" style="color:${CON_COLOR[fontColor]}">${statusText()}</div>
+        <div class="c-line c-tip" style="color:${CON_COLOR[fontColor]}">${tipText()}</div>
+        ${boardHTML()}`;
+      btnStart.style.display = '';
+      btnStop.style.display = autoRunning ? '' : 'none';
+      btnStart.textContent = mode === 'auto' ? (started ? '演示中…' : '▶ 开始演示') : '↻ 重新开始';
+    }
+
+    /* 菜单选项点击 */
+    cScreen.addEventListener('click', (e) => {
+      const opt = e.target.closest('.c-option');
+      if (opt) {
+        const act = opt.dataset.act;
+        if (act === 'auto') { mode = 'auto'; screen = 'setup'; }
+        else if (act === 'manual') { mode = 'manual'; screen = 'setup'; }
+        else if (act === 'color') {
+          colorIdx = (colorIdx + 1) % FONT_COLORS.length;
+          fontColor = FONT_COLORS[colorIdx];
+        }
+        else if (act === 'speed') { speedSel.focus(); return; }
+        else if (act === 'exit') { stopAuto(); screen = 'menu'; }
+        renderScreen();
+        return;
+      }
+
+      /* 手动模式：点击塔柱移动 */
+      const tower = e.target.closest('.c-tower');
+      if (!tower || screen !== 'play' || mode !== 'manual' || autoRunning) return;
+      const idx = parseInt(tower.dataset.tower, 10);
+      if (selected === -1) {
+        if (state[idx].length) selected = idx;
+      } else if (selected === idx) {
+        selected = -1;
+      } else if (canMove(selected, idx)) {
+        doMove(selected, idx);
+        selected = -1;
+      } else {
+        selected = -1;
+      }
+      renderScreen();
+    });
+
+    function genMoves(n, from, aux, to, list) {
+      if (n === 1) { list.push([from, to]); return; }
+      genMoves(n - 1, from, to, aux, list);
+      list.push([from, to]);
+      genMoves(n - 1, aux, from, to, list);
+    }
+
+    function stopAuto() {
+      if (timer) { clearInterval(timer); timer = null; }
+      autoRunning = false;
+    }
+
+    function startDemo() {
+      moveList = []; moveIdx = 0;
+      genMoves(totalDisks(), 0, 1, 2, moveList);
+      autoRunning = true; started = true;
+      const delay = parseInt(speedSel.value, 10);
+      timer = setInterval(() => {
+        if (moveIdx >= moveList.length) { stopAuto(); renderScreen(); return; }
+        const [f, t] = moveList[moveIdx++];
+        doMove(f, t);
+        renderScreen();
+      }, delay);
+    }
+
+    btnStart.addEventListener('click', () => {
+      if (screen === 'setup') {
+        initState();
+        screen = 'play';
+        if (mode === 'manual') { renderScreen(); return; }
+        started = false;
+        renderScreen();
+        return;
+      }
+      if (screen === 'play') {
+        if (mode === 'auto' && !started) startDemo();
+        else if (mode === 'manual') { initState(); renderScreen(); }
+      }
+    });
+
+    btnStop.addEventListener('click', () => { stopAuto(); renderScreen(); });
+    btnMenu.addEventListener('click', () => { stopAuto(); screen = 'menu'; renderScreen(); });
+
+    diskSelect.addEventListener('change', () => {
+      if (screen === 'menu') return;
+      initState();
+      started = false; stopAuto();
+      renderScreen();
+    });
+
+    speedSel.addEventListener('change', () => {
+      if (autoRunning) { stopAuto(); startDemo(); }
+    });
+
+    /* ============ 8. 填充源码展示 ============ */
+    document.getElementById('cCode').textContent = document.getElementById('c-source').textContent.trim();
+
+    renderScreen();
+  </script>
+</body>
+</html>
